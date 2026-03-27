@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Expense - Expense Tracker Pro</title>
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Navigation -->
+        <nav class="navbar">
+            <div class="nav-brand">
+                <i class="fas fa-wallet"></i>
+                <span>Expense Tracker Pro</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html" class="nav-link"><i class="fas fa-chart-pie"></i> Dashboard</a></li>
+                <li><a href="add-expense.html" class="nav-link active"><i class="fas fa-plus-circle"></i> Add Expense</a></li>
+                <li><a href="industrial-panel.html" class="nav-link"><i class="fas fa-industry"></i> Industrial Panel</a></li>
+                <li><a href="reports.html" class="nav-link"><i class="fas fa-file-pdf"></i> Reports</a></li>
+            </ul>
+            <button class="nav-toggle" id="navToggle">
+                <i class="fas fa-bars"></i>
+            </button>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <div class="page-header">
+                <h1>Add New Expense</h1>
+                <p>Enter your expense details below</p>
+            </div>
+
+            <div class="expense-form-container">
+                <!-- Manual Entry Form -->
+                <div class="form-section">
+                    <h2><i class="fas fa-edit"></i> Manual Entry</h2>
+                    <form id="expenseForm" class="expense-form">
+                        <div class="form-grid">
+                            <div class="form-group">
+                                <label for="date">Date *</label>
+                                <input type="date" id="date" name="date" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="amount">Amount ($) *</label>
+                                <input type="number" id="amount" name="amount" step="0.01" min="0" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="category">Category *</label>
+                                <select id="category" name="category" required>
+                                    <option value="">Select Category</option>
+                                    <option value="Food">Food</option>
+                                    <option value="Travel">Travel</option>
+                                    <option value="Bills">Bills</option>
+                                    <option value="Shopping">Shopping</option>
+                                    <option value="Other">Other</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label for="notes">Notes</label>
+                                <textarea id="notes" name="notes" rows="3"></textarea>
+                            </div>
+                        </div>
+                        
+                        <!-- Receipt Upload -->
+                        <div class="form-group">
+                            <label for="receipt">Upload Receipt (Optional)</label>
+                            <div class="file-upload">
+                                <input type="file" id="receipt" accept="image/*" onchange="previewImage(event)">
+                                <label for="receipt" class="file-upload-label">
+                                    <i class="fas fa-cloud-upload-alt"></i>
+                                    <span>Choose Image</span>
+                                </label>
+                            </div>
+                            <div id="imagePreview" class="image-preview"></div>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-save"></i> Save Expense
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Import from Excel -->
+                <div class="form-section">
+                    <h2><i class="fas fa-file-excel"></i> Import from Excel</h2>
+                    <div class="import-section">
+                        <p>Upload an Excel (.xlsx) or CSV file with columns: Date, Amount, Category, Notes</p>
+                        <div class="file-upload">
+                            <input type="file" id="excelFile" accept=".xlsx,.xls,.csv" onchange="handleExcelImport(event)">
+                            <label for="excelFile" class="file-upload-label">
+                                <i class="fas fa-file-excel"></i>
+                                <span>Choose Excel File</span>
+                            </label>
+                        </div>
+                        <div id="importPreview" class="import-preview"></div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast"></div>
+
+    <!-- External Scripts -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <script src="add-expense.js"></script>
+</body>
+</html>
